@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Визуальная симуляция маршрута в реальном времени</title>
+    <meta
+      name="description"
+      content="Интерактивная система расчета и анимации движения по маршруту в реальном времени с визуализацией пути, прогресса и времени в пути."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- HERO / HEADER -->
+    <header class="app-header">
+      <div class="app-header__logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text">Route<span>Vision</span></span>
+      </div>
+      <div class="app-header__meta">
+        <span class="badge">Real‑time Route Simulator</span>
+        <span class="version">v1.0</span>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="app-main">
+      <!-- LEFT: HERO TEXT + CONTROL PANEL -->
+      <section class="hero">
+        <div class="hero__text">
+          <h1 class="hero__title">Визуальная симуляция маршрута в реальном времени</h1>
+          <p class="hero__subtitle">
+            Интерактивная система расчета и анимации движения автомобиля по маршруту с учётом
+            расстояния, скорости и масштабируемого реального времени.
+          </p>
+          <ul class="hero__bullets">
+            <li>Математически корректный расчет времени в пути</li>
+            <li>Плавная анимация движения по маршруту с поворотами</li>
+            <li>Неоновая визуализация, стеклянные карточки, тёмная тема</li>
+          </ul>
+        </div>
+
+        <!-- CONTROL PANEL -->
+        <section class="panel panel--control" aria-label="Панель управления маршрутом">
+          <h2 class="panel__title">Параметры маршрута</h2>
+          <form class="form" id="route-form" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="distance-input">Расстояние</label>
+                <div class="field__input-wrapper">
+                  <input
+                    id="distance-input"
+                    class="field__input"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Например, 1000"
+                  />
+                  <span class="field__suffix">км</span>
+                </div>
+                <p class="field__error" id="distance-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="speed-input">Скорость</label>
+                <div class="field__input-wrapper">
+                  <input
+                    id="speed-input"
+                    class="field__input"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Например, 100"
+                  />
+                  <span class="field__suffix">км/ч</span>
+                </div>
+                <p class="field__error" id="speed-error"></p>
+              </div>
+            </div>
+
+            <div class="form__row form__row--computed">
+              <div class="computed">
+                <span class="computed__label">Расчетное время в пути</span>
+                <span class="computed__value" id="computed-time">—</span>
+                <span class="computed__hint">
+                  Используется для длительности виртуального маршрута.
+                </span>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field field--full">
+                <label class="field__label" for="time-scale-input">Масштаб времени</label>
+                <div class="time-scale">
+                  <input
+                    id="time-scale-input"
+                    type="range"
+                    min="0"
+                    max="5"
+                    step="1"
+                    value="2"
+                  />
+                  <div class="time-scale__labels">
+                    <span>1x</span>
+                    <span>5x</span>
+                    <span>10x</span>
+                    <span>25x</span>
+                    <span>50x</span>
+                    <span>100x</span>
+                  </div>
+                </div>
+                <p class="field__hint">
+                  <span id="time-scale-value">10x</span> — во сколько раз виртуальное время идёт
+                  быстрее реального.
+                </p>
+              </div>
+            </div>
+
+            <div class="form__row form__row--buttons">
+              <button type="button" class="btn btn--primary" id="start-btn">
+                Запустить маршрут
+              </button>
+              <button type="button" class="btn btn--ghost" id="pause-btn" disabled>
+                Пауза
+              </button>
+              <button type="button" class="btn btn--ghost" id="reset-btn" disabled>
+                Сброс
+              </button>
+            </div>
+
+            <div class="form__row form__row--stats" aria-label="Статистика движения">
+              <div class="stat">
+                <span class="stat__label">Пройдено</span>
+                <span class="stat__value" id="distance-progress">0 км</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Виртуальное время</span>
+                <span class="stat__value" id="time-progress">00:00:00</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Прогресс</span>
+                <span class="stat__value" id="percent-progress">0%</span>
+              </div>
+            </div>
+
+            <div class="progress" aria-label="Прогресс по маршруту">
+              <div class="progress__bar">
+                <div class="progress__fill" id="progress-fill"></div>
+              </div>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <!-- RIGHT: MAP + TECH DETAILS -->
+      <section class="layout-right">
+        <!-- MAP PANEL -->
+        <section class="panel panel--map" aria-label="Визуализация маршрута">
+          <div class="panel__header">
+            <h2 class="panel__title">Маршрут</h2>
+            <p class="panel__subtitle">Точка A → промежуточные точки → точка B</p>
+          </div>
+
+          <div class="map-wrapper">
+            <!-- Countdown overlay -->
+            <div class="countdown" id="countdown" aria-hidden="true">
+              <span class="countdown__number" id="countdown-number"></span>
+            </div>
+
+            <!-- Simple confetti container -->
+            <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+            <!-- Stylized SVG map -->
+            <svg
+              id="route-svg"
+              class="map"
+              viewBox="0 0 800 480"
+              role="img"
+              aria-label="Стилизованная карта маршрута"
+            >
+              <!-- Background grid -->
+              <defs>
+                <pattern
+                  id="grid"
+                  width="40"
+                  height="40"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M 40 0 L 0 0 0 40"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.08)"
+                    stroke-width="1"
+                  ></path>
+                </pattern>
+                <linearGradient id="route-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#24c6dc" />
+                  <stop offset="50%" stop-color="#5433ff" />
+                  <stop offset="100%" stop-color="#ff00c7" />
+                </linearGradient>
+                <linearGradient id="trail-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#24c6dc" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#ff00c7" stop-opacity="0.8" />
+                </linearGradient>
+                <radialGradient id="point-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="800" height="480" fill="url(#grid)"></rect>
+
+              <!-- Camera group (slight movement following the car) -->
+              <g id="camera-group">
+                <!-- Route base (thin) -->
+                <path
+                  id="route-base"
+                  d="M 90 410
+                     Q 170 340 230 360
+                     T 340 310
+                     Q 420 260 420 210
+                     T 470 170
+                     Q 550 120 600 140
+                     T 700 90
+                     Q 760 70 720 60"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.18)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+
+                <!-- Route neon trail (animated) -->
+                <path
+                  id="route-trail"
+                  d="M 90 410
+                     Q 170 340 230 360
+                     T 340 310
+                     Q 420 260 420 210
+                     T 470 170
+                     Q 550 120 600 140
+                     T 700 90
+                     Q 760 70 720 60"
+                  fill="none"
+                  stroke="url(#trail-gradient)"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="0 1"
+                ></path>
+
+                <!-- Waypoints -->
+                <g class="waypoints">
+                  <!-- Point A -->
+                  <g class="waypoint waypoint--a" transform="translate(90,410)">
+                    <circle r="12" fill="#24c6dc" />
+                    <circle r="24" fill="url(#point-glow)" />
+                    <text y="-20" class="waypoint__label">A</text>
+                    <text y="30" class="waypoint__caption">Старт</text>
+                  </g>
+
+                  <!-- Mid points -->
+                  <g class="waypoint" transform="translate(230,360)">
+                    <circle r="8" fill="#ffffff" />
+                    <text y="-18" class="waypoint__label">P1</text>
+                  </g>
+                  <g class="waypoint" transform="translate(340,310)">
+                    <circle r="8" fill="#ffffff" />
+                    <text y="-18" class="waypoint__label">P2</text>
+                  </g>
+                  <g class="waypoint" transform="translate(420,210)">
+                    <circle r="8" fill="#ffffff" />
+                    <text y="-18" class="waypoint__label">P3</text>
+                  </g>
+                  <g class="waypoint" transform="translate(600,140)">
+                    <circle r="8" fill="#ffffff" />
+                    <text y="-18" class="waypoint__label">P4</text>
+                  </g>
+
+                  <!-- Point B -->
+                  <g class="waypoint waypoint--b" transform="translate(720,60)">
+                    <circle r="12" fill="#ff00c7" />
+                    <circle r="26" fill="url(#point-glow)" />
+                    <text y="-20" class="waypoint__label">B</text>
+                    <text y="30" class="waypoint__caption">Финиш</text>
+                  </g>
+                </g>
+
+                <!-- Car icon positioned near origin, moved by JS along the path -->
+                <g id="car" class="car" transform="translate(90,410)">
+                  <g class="car__shadow">
+                    <ellipse cx="0" cy="10" rx="18" ry="8"></ellipse>
+                  </g>
+                  <g class="car__body">
+                    <rect
+                      x="-16"
+                      y="-10"
+                      width="32"
+                      height="20"
+                      rx="10"
+                      ry="10"
+                    ></rect>
+                    <rect
+                      x="-10"
+                      y="-12"
+                      width="20"
+                      height="14"
+                      rx="7"
+                      ry="7"
+                      class="car__cabin"
+                    ></rect>
+                    <circle class="car__light car__light--front" cx="16" cy="-4" r="3"></circle>
+                    <circle class="car__light car__light--front" cx="16" cy="4" r="3"></circle>
+                    <circle class="car__light car__light--back" cx="-16" cy="-4" r="3"></circle>
+                    <circle class="car__light car__light--back" cx="-16" cy="4" r="3"></circle>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- TECH DETAILS -->
+        <section class="panel panel--info" aria-label="Техническое описание">
+          <h2 class="panel__title">Техническое описание</h2>
+          <div class="tech-grid">
+            <div class="tech-block">
+              <h3 class="tech-block__title">Формула расчёта времени</h3>
+              <p class="tech-block__text">
+                Базовая формула времени в пути:
+                <strong>t = S / v</strong>, где <strong>S</strong> — расстояние (км),
+                <strong>v</strong> — скорость (км/ч). Полученное время переводится в секунды для
+                анимации.
+              </p>
+            </div>
+            <div class="tech-block">
+              <h3 class="tech-block__title">Масштабирование времени</h3>
+              <p class="tech-block__text">
+                Виртуальное время течёт со скоростью <strong>k × реальное</strong>. При масштабе
+                100x анимация 10‑часового маршрута занимает в реальности ~6 минут, сохраняя
+                математическую корректность.
+              </p>
+            </div>
+            <div class="tech-block">
+              <h3 class="tech-block__title">Принцип анимации</h3>
+              <p class="tech-block__text">
+                Автомобиль двигается по кривой SVG‑маршрута с помощью
+                <strong>getPointAtLength()</strong>. На каждом кадре пересчитывается положение,
+                угол поворота, прогресс и пройденное расстояние.
+              </p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <div class="app-footer__left">
+        <span>Автор: Ваше имя / бренд</span>
+        <span>Проект: «Создание маршрута (визуально)»</span>
+      </div>
+      <div class="app-footer__right">
+        <span>Версия: 1.0.0</span>
+        <span>Контакты: email@example.com</span>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="calculations.js" defer></script>
+    <script src="animation.js" defer></script>
+    <script src="ui.js" defer></script>
+  </body>
+</html>
+
