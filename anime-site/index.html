@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeWorld - Твой мир аниме</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Anime<span>World</span></h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#popular">Популярное</a></li>
+                    <li><a href="#new">Новинки</a></li>
+                    <li><a href="#schedule">Расписание</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск аниме...">
+                    <button><i class="fas fa-search"></i>🔍</button>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-login">Войти</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Добро пожаловать в мир аниме</h2>
+                <p>Смотрите любимые аниме онлайн в высоком качестве</p>
+                <button class="btn-primary">Смотреть сейчас</button>
+            </div>
+        </section>
+
+        <!-- Popular Anime -->
+        <section id="popular" class="section">
+            <div class="container">
+                <h2 class="section-title">🔥 Популярное сейчас</h2>
+                <div class="anime-grid">
+                    <div class="anime-card">
+                        <div class="anime-image">
+                            <img src="https://via.placeholder.com/200x280/667eea/ffffff?text=Anime+1" alt="Anime 1">
+                            <div class="anime-overlay">
+                                <button class="btn-play">▶ Смотреть</button>
+                            </div>
+                        </div>
+                        <div class="anime-info">
+                            <h3>Атака Титанов</h3>
+                            <div class="anime-meta">
+                                <span class="rating">⭐ 9.2</span>
+                                <span class="episodes">24 эп.</span>
+                            </div>
+                            <p class="genre">Экшен, Драма, Фэнтези</p>
+                        </div>
+                    </div>
+
+                    <div class="anime-card">
+                        <div class="anime-image">
+                            <img src="https://via.placeholder.com/200x280/764ba2/ffffff?text=Anime+2" alt="Anime 2">
+                            <div class="anime-overlay">
+                                <button class="btn-play">▶ Смотреть</button>
+                            </div>
+                        </div>
+                        <div class="anime-info">
+                            <h3>Наруто: Ураганные хроники</h3>
+                            <div class="anime-meta">
+                                <span class="rating">⭐ 8.9</span>
+                                <span class="episodes">500 эп.</span>
+                            </div>
+                            <p class="genre">Приключения, Боевые искусства</p>
+                        </div>
+                    </div>
+
+                    <div class="anime-card">
+                        <div class="anime-image">
+                            <img src="https://via.placeholder.com/200x280/f093fb/ffffff?text=Anime+3" alt="Anime 3">
+                            <div class="anime-overlay">
+                                <button class="btn-play">▶ Смотреть</button>
+                            </div>
+                        </div>
+                        <div class="anime-info">
+                            <h3>Ван Пис</h3>
+                            <div class="anime-meta">
+                                <span class="rating">⭐ 9.0</span>
+                                <span class="episodes">1000+ эп.</span>
+                            </div>
+                            <p class="genre">Приключения, Комедия</p>
+                        </div>
+                    </div>
+
+                    <div class="anime-card">
+                        <div class="anime-image">
+                            <img src="https://via.placeholder.com/200x280/4facfe/ffffff?text=Anime+4" alt="Anime 4">
+                            <div class="anime-overlay">
+                                <button class="btn-play">▶ Смотреть</button>
+                            </div>
+                        </div>
+                        <div class="anime-info">
+                            <h3>Клинок, рассекающий демонов</h3>
+                            <div class="anime-meta">
+                                <span class="rating">⭐ 9.1</span>
+                                <span class="episodes">26 эп.</span>
+                            </div>
+                            <p class="genre">Экшен, Исторический</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Episodes -->
+        <section id="new" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">🆕 Новые серии</h2>
+                <div class="anime-list">
+                    <div class="anime-list-item">
+                        <img src="https://via.placeholder.com/120x170/667eea/ffffff?text=New+1" alt="New Anime 1">
+                        <div class="anime-list-info">
+                            <h3>Магическая битва</h3>
+                            <p>2 сезон • Серия 15</p>
+                            <span class="release-time">2 часа назад</span>
+                        </div>
+                        <button class="btn-watch">▶</button>
+                    </div>
+
+                    <div class="anime-list-item">
+                        <img src="https://via.placeholder.com/120x170/764ba2/ffffff?text=New+2" alt="New Anime 2">
+                        <div class="anime-list-info">
+                            <h3>Человек-бензопила</h3>
+                            <p>1 сезон • Серия 8</p>
+                            <span class="release-time">5 часов назад</span>
+                        </div>
+                        <button class="btn-watch">▶</button>
+                    </div>
+
+                    <div class="anime-list-item">
+                        <img src="https://via.placeholder.com/120x170/f093fb/ffffff?text=New+3" alt="New Anime 3">
+                        <div class="anime-list-info">
+                            <h3>Токийский мститель</h3>
+                            <p>2 сезон • Серия 12</p>
+                            <span class="release-time">1 день назад</span>
+                        </div>
+                        <button class="btn-watch">▶</button>
+                    </div>
+
+                    <div class="anime-list-item">
+                        <img src="https://via.placeholder.com/120x170/4facfe/ffffff?text=New+4" alt="New Anime 4">
+                        <div class="anime-list-info">
+                            <h3>Блич: ТКВ</h3>
+                            <p>1 сезон • Серия 18</p>
+                            <span class="release-time">2 дня назад</span>
+                        </div>
+                        <button class="btn-watch">▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="catalog" class="section">
+            <div class="container">
+                <h2 class="section-title">📚 Жанры</h2>
+                <div class="genres-grid">
+                    <a href="#" class="genre-card">
+                        <span>🎬</span>
+                        <h3>Экшен</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>💕</span>
+                        <h3>Романтика</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>😂</span>
+                        <h3>Комедия</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>🐉</span>
+                        <h3>Фэнтези</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>🚀</span>
+                        <h3>Фантастика</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>👻</span>
+                        <h3>Ужасы</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>🎓</span>
+                        <h3>Школа</h3>
+                    </a>
+                    <a href="#" class="genre-card">
+                        <span>⚔️</span>
+                        <h3>Приключения</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AnimeWorld</h3>
+                    <p>Лучший сайт для просмотра аниме онлайн в высоком качестве</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#catalog">Каталог</a></li>
+                        <li><a href="#popular">Популярное</a></li>
+                        <li><a href="#new">Новинки</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Жанры</h4>
+                    <ul>
+                        <li><a href="#">Экшен</a></li>
+                        <li><a href="#">Романтика</a></li>
+                        <li><a href="#">Комедия</a></li>
+                        <li><a href="#">Фэнтези</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">Discord</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AnimeWorld. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
